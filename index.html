@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Domaine Bota Nostra — Vins naturels bio à Estagel (Roussillon)</title>
+    <meta
+      name="description"
+      content="Domaine familial bio (6ᵉ génération) en vallée de l'Agly. Carignan centenaire, Grenache, vinifications naturelles. Visites & dégustations sur RDV à Estagel."
+    />
+    <meta name="author" content="Famille Manchon" />
+    <link rel="canonical" href="https://domainebotanostra.com/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Domaine Bota Nostra — Vins naturels bio à Estagel (Roussillon)" />
+    <meta
+      property="og:description"
+      content="Vignoble familial (6ᵉ génération) en vallée de l'Agly. Vins naturels bio sur vieux Carignan. Visites & dégustations sur RDV."
+    />
+    <meta property="og:image" content="images/hero.jpg" />
+    <meta property="og:locale" content="fr_FR" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Domaine Bota Nostra — Vins naturels du Roussillon" />
+    <meta
+      name="twitter:description"
+      content="Vins bio et naturels en vallée de l'Agly. Carignan centenaire, Grenache Blanc. Cave centenaire restaurée."
+    />
+    <meta name="twitter:image" content="images/hero.jpg" />
+
+    <link rel="icon" type="image/jpeg" href="images/logo.jpg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              // Palette pierre + ocre — minéralité, terroir sud
+              terre: {
+                50: "#f7f3ea",
+                100: "#efe9de",
+                200: "#e0d8c8",
+                300: "#b8aea0",
+                400: "#8a8378",
+                500: "#5d574e",
+                600: "#46413a",
+                700: "#3a3833",
+                800: "#2a2823",
+                900: "#1c1a16",
+              },
+              vigne: {
+                400: "#d49a48",
+                500: "#c8893e",
+                600: "#a86f2c",
+              },
+              feuille: {
+                500: "#a06b30",
+                600: "#835623",
+              },
+              agly: {
+                500: "#c8893e",
+              },
+            },
+            fontFamily: {
+              serif: ['"Cormorant Garamond"', "Georgia", "serif"],
+              sans: ['"Inter"', "system-ui", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: "Inter", system-ui, sans-serif;
+        font-weight: 400;
+      }
+      h1,
+      h2,
+      h3,
+      .serif {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-weight: 500;
+        letter-spacing: 0.005em;
+      }
+      .section-title::after {
+        content: "";
+        display: block;
+        width: 60px;
+        height: 2px;
+        background: #c8893e;
+        margin-top: 14px;
+      }
+      .section-title.center::after {
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .fade-in {
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity 0.9s ease, transform 0.9s ease;
+      }
+      .fade-in.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .nav-link {
+        position: relative;
+      }
+      .nav-link::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -4px;
+        height: 1px;
+        background: #c8893e;
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.3s ease;
+      }
+      .nav-link:hover::after {
+        transform: scaleX(1);
+      }
+      .grain {
+        background-image: radial-gradient(
+            rgba(58, 56, 51, 0.06) 1px,
+            transparent 1px
+          ),
+          radial-gradient(rgba(200, 137, 62, 0.04) 1px, transparent 1px);
+        background-size: 12px 12px, 18px 18px;
+        background-position: 0 0, 6px 6px;
+      }
+      .parallax {
+        background-attachment: fixed;
+        background-position: center;
+        background-size: cover;
+        background-repeat: no-repeat;
+      }
+      @media (max-width: 768px) {
+        .parallax {
+          background-attachment: scroll;
+        }
+      }
+    </style>
+  </head>
+  <body class="bg-terre-100 text-terre-800">
+    <!-- NAV -->
+    <header
+      class="fixed top-0 left-0 right-0 z-50 bg-terre-50/90 backdrop-blur border-b border-terre-200"
+    >
+      <div class="max-w-6xl mx-auto px-5 py-3 flex items-center justify-between">
+        <a href="#top" class="flex items-center gap-3">
+          <img
+            src="images/logo.jpg"
+            alt="Domaine Bota Nostra"
+            class="h-10 w-10 rounded-full object-cover border border-terre-300"
+          />
+          <span class="serif text-terre-700 text-xl leading-tight">
+            Bota Nostra
+          </span>
+        </a>
+        <nav class="hidden lg:flex items-center gap-7 text-sm tracking-wide text-terre-700">
+          <a href="#domaine" class="nav-link">Le Domaine</a>
+          <a href="#terroir" class="nav-link">Terroir</a>
+          <a href="#vins" class="nav-link">Nos Vins</a>
+          <a href="#visites" class="nav-link">Visites</a>
+          <a href="#contact" class="nav-link">Contact</a>
+          <a
+            href="https://vinyaqui.com.test/domaines/domaine-bota-nostra"
+            class="bg-terre-700 hover:bg-terre-800 text-terre-50 px-4 py-2 rounded-full transition"
+            >Réserver une visite</a
+          >
+        </nav>
+        <button
+          id="mobile-toggle"
+          class="lg:hidden text-terre-700"
+          aria-label="Menu"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="h-6 w-6"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M4 6h16M4 12h16M4 18h16"
+            />
+          </svg>
+        </button>
+      </div>
+      <div
+        id="mobile-menu"
+        class="hidden lg:hidden bg-terre-50 border-t border-terre-200 px-5 py-4 space-y-3 text-terre-700"
+      >
+        <a href="#domaine" class="block">Le Domaine</a>
+        <a href="#terroir" class="block">Terroir</a>
+        <a href="#vins" class="block">Nos Vins</a>
+        <a href="#visites" class="block">Visites</a>
+        <a href="#contact" class="block">Contact</a>
+        <a
+          href="https://vinyaqui.com.test/domaines/domaine-bota-nostra"
+          class="block font-semibold text-terre-800"
+          >Réserver une visite →</a
+        >
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <section
+      id="top"
+      class="relative h-screen min-h-[600px] flex items-center justify-center overflow-hidden"
+    >
+      <img
+        src="images/hero.jpg"
+        alt="Vieux Carignan centenaire en vallée de l'Agly — Domaine Bota Nostra"
+        class="absolute inset-0 w-full h-full object-cover"
+        fetchpriority="high"
+        decoding="async"
+      />
+      <div
+        class="absolute inset-0 bg-gradient-to-b from-terre-900/45 via-terre-900/25 to-terre-900/75"
+      ></div>
+      <div class="relative z-10 text-center text-terre-50 px-6 max-w-3xl">
+        <p class="uppercase tracking-[0.4em] text-xs md:text-sm mb-6 opacity-90">
+          Vins naturels du Roussillon · 6 générations
+        </p>
+        <h1 class="serif text-5xl md:text-7xl mb-6 leading-tight">
+          Domaine Bota Nostra
+        </h1>
+        <p class="serif text-xl md:text-2xl mb-3 italic text-terre-100">
+          Bio · Nature · Vallée de l'Agly
+        </p>
+        <p class="text-sm md:text-base mb-10 text-terre-200 max-w-xl mx-auto leading-relaxed">
+          Carignan centenaire, Grenache, vinifications au plus près du vivant.
+          Une famille, un terroir, des vins sincères.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-3 justify-center">
+          <a
+            href="https://vinyaqui.com.test/domaines/domaine-bota-nostra"
+            class="bg-terre-50 text-terre-800 hover:bg-terre-200 px-7 py-3 rounded-full transition font-medium"
+            >Réserver une visite</a
+          >
+          <a
+            href="#domaine"
+            class="border border-terre-50/80 text-terre-50 hover:bg-terre-50/10 px-7 py-3 rounded-full transition"
+            >Découvrir le domaine</a
+          >
+        </div>
+      </div>
+      <a
+        href="#domaine"
+        class="absolute bottom-8 left-1/2 -translate-x-1/2 text-terre-50/80 hover:text-terre-50 z-10"
+        aria-label="Découvrir"
+      >
+        <svg class="h-7 w-7 animate-bounce" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+        </svg>
+      </a>
+    </section>
+
+    <!-- LE DOMAINE -->
+    <section id="domaine" class="py-24 px-5 bg-terre-50">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-16 fade-in">
+          <p class="uppercase tracking-[0.3em] text-xs text-terre-500 mb-4">
+            Histoire & famille
+          </p>
+          <h2 class="serif text-4xl md:text-5xl text-terre-700 section-title center inline-block">
+            Le Domaine
+          </h2>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-12 items-center mb-20 fade-in">
+          <div>
+            <p class="serif italic text-2xl md:text-3xl text-terre-700 leading-snug mb-6">
+              « Bota Nostra — notre tonneau. Six générations de vignerons sur les terres de l'Agly. »
+            </p>
+            <p class="mb-4 leading-relaxed">
+              Le Domaine Bota Nostra est un vignoble familial d'Estagel,
+              transmis depuis six générations par la famille Manchon. En 1991,
+              Raymond Manchon fait le choix de se consacrer entièrement à la
+              viticulture. Aujourd'hui, son fils <strong>Galdric</strong> perpétue la
+              tradition à ses côtés, alliant savoir-faire ancestral et regard neuf.
+            </p>
+            <p class="leading-relaxed">
+              Sur 16 à 20 hectares en vallée de l'Agly, le domaine cultive de
+              vieux Carignan centenaires, du Grenache Blanc et Gris, en
+              <strong>agriculture biologique certifiée depuis 2012</strong>. Une partie des
+              parcelles est laissée en repos agronomique pour préserver
+              l'équilibre des sols.
+            </p>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <img
+              src="images/gallery/gallery-01.jpg"
+              alt="Vignerons du Domaine Bota Nostra"
+              class="rounded-lg w-full h-56 md:h-72 object-cover border border-terre-200 shadow-md"
+              loading="lazy"
+            />
+            <img
+              src="images/gallery/gallery-02.jpg"
+              alt="Cave centenaire restaurée"
+              class="rounded-lg w-full h-56 md:h-72 object-cover border border-terre-200 shadow-md mt-8"
+              loading="lazy"
+            />
+          </div>
+        </div>
+
+        <!-- Philosophie -->
+        <div class="grid md:grid-cols-3 gap-6 fade-in">
+          <div class="bg-terre-100 border border-terre-200 rounded-lg p-6">
+            <div class="serif text-3xl text-terre-700 mb-2">Bio</div>
+            <p class="text-sm text-terre-600 leading-relaxed">
+              Certifié depuis 2012. Aucun intrant chimique de synthèse, travail
+              manuel de la vigne, vendanges à la main.
+            </p>
+          </div>
+          <div class="bg-terre-100 border border-terre-200 rounded-lg p-6">
+            <div class="serif text-3xl text-terre-700 mb-2">6ᵉ génération</div>
+            <p class="text-sm text-terre-600 leading-relaxed">
+              Plus d'un siècle de transmission familiale. Raymond et son fils
+              Galdric continuent l'histoire des Manchon.
+            </p>
+          </div>
+          <div class="bg-terre-100 border border-terre-200 rounded-lg p-6">
+            <div class="serif text-3xl text-terre-700 mb-2">Nature</div>
+            <p class="text-sm text-terre-600 leading-relaxed">
+              Levures indigènes, peu ou pas de soufre, ni collage ni filtration.
+              Des vins vivants, sincères, fidèles au fruit.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PARALLAX BANNER -->
+    <section
+      class="relative parallax h-72 md:h-96"
+      style="background-image: url('images/gallery/gallery-08.jpg');"
+      aria-label="Vignes du Domaine Bota Nostra"
+    >
+      <div class="absolute inset-0 bg-terre-900/40"></div>
+      <div class="relative h-full flex items-center justify-center px-6">
+        <p class="serif italic text-2xl md:text-4xl text-terre-50 text-center max-w-3xl leading-snug">
+          « Des vins qui racontent la pierre, le vent et le temps long de la vallée de l'Agly. »
+        </p>
+      </div>
+    </section>
+
+    <!-- TERROIR -->
+    <section id="terroir" class="py-24 px-5 bg-terre-100 grain">
+      <div class="max-w-6xl mx-auto">
+        <div class="grid md:grid-cols-2 gap-12 items-center mb-16">
+          <div class="fade-in order-2 md:order-1">
+            <p class="uppercase tracking-[0.3em] text-xs text-terre-500 mb-4">
+              Vallée de l'Agly · Roussillon
+            </p>
+            <h2 class="serif text-4xl md:text-5xl text-terre-700 section-title mb-8">
+              Terroir
+            </h2>
+            <p class="mb-4 leading-relaxed">
+              Au cœur de la vallée de l'Agly, au nord du Roussillon, le vignoble
+              s'étire sur une mosaïque géologique rare : <strong>schistes</strong>,
+              <strong>argilo-calcaires</strong> et <strong>granite</strong>. Trois sols, trois
+              expressions, une même main qui les vinifie.
+            </p>
+            <p class="mb-4 leading-relaxed">
+              Exposition plein sud, climat méditerranéen, vent de la
+              <em>tramontane</em> qui assainit naturellement les vignes.
+              Les vieilles vignes — certaines centenaires — plongent leurs racines
+              profondément dans la roche-mère.
+            </p>
+            <p class="leading-relaxed">
+              Cette diversité de terroirs confère aux vins une
+              <strong>profondeur minérale</strong> et une finesse rares, signature du domaine.
+            </p>
+          </div>
+          <div class="grid grid-cols-2 gap-3 fade-in order-1 md:order-2">
+            <img
+              src="images/gallery/gallery-03.jpg"
+              alt="Vignes en vallée de l'Agly"
+              class="rounded-lg w-full h-48 md:h-64 object-cover border border-terre-300 shadow-md"
+              loading="lazy"
+            />
+            <img
+              src="images/gallery/gallery-04.jpg"
+              alt="Sols schisteux du domaine"
+              class="rounded-lg w-full h-48 md:h-64 object-cover border border-terre-300 shadow-md mt-6"
+              loading="lazy"
+            />
+          </div>
+        </div>
+
+        <!-- TERROIRS CARDS -->
+        <div class="grid sm:grid-cols-3 gap-5 fade-in">
+          <div class="bg-terre-50 border border-terre-200 rounded-lg p-7 hover:border-vigne-500 transition">
+            <div class="h-12 w-12 rounded-full bg-vigne-500/10 flex items-center justify-center mb-4">
+              <svg class="h-6 w-6 text-vigne-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 12c4-6 14-6 18 0M3 18c4-4 14-4 18 0M3 6c4-2 14-2 18 0"/>
+              </svg>
+            </div>
+            <div class="serif text-2xl text-terre-700 mb-2">Schistes</div>
+            <p class="text-sm text-terre-600 leading-relaxed">
+              Sols feuilletés, drainants. Apportent fraîcheur, minéralité et tension
+              aux Carignan.
+            </p>
+          </div>
+          <div class="bg-terre-50 border border-terre-200 rounded-lg p-7 hover:border-vigne-500 transition">
+            <div class="h-12 w-12 rounded-full bg-vigne-500/10 flex items-center justify-center mb-4">
+              <svg class="h-6 w-6 text-vigne-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 2l8 7-3 11H7L4 9l8-7z"/>
+              </svg>
+            </div>
+            <div class="serif text-2xl text-terre-700 mb-2">Argilo-calcaire</div>
+            <p class="text-sm text-terre-600 leading-relaxed">
+              Cœur structurant. Donne corps, profondeur et longévité aux vins,
+              notamment aux Grenache Blanc.
+            </p>
+          </div>
+          <div class="bg-terre-50 border border-terre-200 rounded-lg p-7 hover:border-vigne-500 transition">
+            <div class="h-12 w-12 rounded-full bg-vigne-500/10 flex items-center justify-center mb-4">
+              <svg class="h-6 w-6 text-vigne-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 20l6-12 4 6 6-10v16H4z"/>
+              </svg>
+            </div>
+            <div class="serif text-2xl text-terre-700 mb-2">Granite</div>
+            <p class="text-sm text-terre-600 leading-relaxed">
+              Sols plus rares. Élégance et précision aromatique, signature
+              cristalline en bouche.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEVISE BANNER -->
+    <section class="py-20 px-5 bg-terre-200">
+      <div class="max-w-4xl mx-auto text-center fade-in">
+        <p class="uppercase tracking-[0.5em] text-xs text-terre-600 mb-6">
+          Notre devise
+        </p>
+        <p class="serif text-3xl md:text-5xl text-terre-700 leading-tight">
+          <span class="italic">« Bota Nostra »</span>
+          <span class="text-terre-500"> · </span>
+          <span>notre tonneau, notre héritage</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- CERTIFICATIONS -->
+    <section id="engagements" class="py-24 px-5 bg-terre-700 text-terre-50">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-14 fade-in">
+          <p class="uppercase tracking-[0.3em] text-xs text-terre-300 mb-4">
+            Bio · Biodynamie · Nature
+          </p>
+          <h2 class="serif text-4xl md:text-5xl section-title center inline-block">
+            Nos engagements
+          </h2>
+          <p class="max-w-2xl mx-auto mt-6 leading-relaxed text-terre-100">
+            Une viticulture du vivant, des vinifications au plus près du raisin.
+            Chaque geste vise à laisser parler le terroir.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-10 fade-in">
+          <div class="bg-terre-50/5 border border-terre-50/15 rounded-xl p-8 backdrop-blur">
+            <div class="flex items-center gap-4 mb-6">
+              <div class="h-12 w-12 rounded-full bg-terre-50/10 flex items-center justify-center">
+                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 2v6m0 0c-2 0-4 1-4 3s2 3 4 3 4-1 4-3-2-3-4-3zm0 6v14"/></svg>
+              </div>
+              <h3 class="serif text-3xl">À la vigne</h3>
+            </div>
+            <ul class="space-y-3 text-terre-100">
+              <li class="flex gap-3"><span class="text-terre-300">·</span><span>Certification biologique depuis 2012</span></li>
+              <li class="flex gap-3"><span class="text-terre-300">·</span><span>Aucun intrant chimique de synthèse</span></li>
+              <li class="flex gap-3"><span class="text-terre-300">·</span><span>Vendanges manuelles, travail à pied parcelle par parcelle</span></li>
+              <li class="flex gap-3"><span class="text-terre-300">·</span><span>Parcelles laissées en repos agronomique pour l'équilibre des sols</span></li>
+              <li class="flex gap-3"><span class="text-terre-300">·</span><span>Vieilles vignes préservées, certaines centenaires</span></li>
+            </ul>
+          </div>
+
+          <div class="bg-terre-50/5 border border-terre-50/15 rounded-xl p-8 backdrop-blur">
+            <div class="flex items-center gap-4 mb-6">
+              <div class="h-12 w-12 rounded-full bg-terre-50/10 flex items-center justify-center">
+                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 2h8l-1 6a4 4 0 11-6 0L8 2zm4 10v8m-3 0h6"/></svg>
+              </div>
+              <h3 class="serif text-3xl">À la cave</h3>
+            </div>
+            <ul class="space-y-3 text-terre-100">
+              <li class="flex gap-3"><span class="text-terre-300">·</span><span>Fermentations en levures indigènes uniquement</span></li>
+              <li class="flex gap-3"><span class="text-terre-300">·</span><span>Élevages longs en fût de chêne — jusqu'à 18 mois sur certains Carignan</span></li>
+              <li class="flex gap-3"><span class="text-terre-300">·</span><span>Ni collage, ni filtration</span></li>
+              <li class="flex gap-3"><span class="text-terre-300">·</span><span>Très faible usage du soufre (ou pas du tout)</span></li>
+              <li class="flex gap-3"><span class="text-terre-300">·</span><span>Cuvées confidentielles, en quantité limitée</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NOS VINS -->
+    <section id="vins" class="py-24 px-5 bg-terre-50">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-14 fade-in">
+          <p class="uppercase tracking-[0.3em] text-xs text-terre-500 mb-4">
+            Cuvées phares
+          </p>
+          <h2 class="serif text-4xl md:text-5xl text-terre-700 section-title center inline-block">
+            Nos Vins
+          </h2>
+          <p class="max-w-2xl mx-auto mt-6 leading-relaxed">
+            Des cuvées confidentielles, taillées dans les vieilles vignes du
+            domaine. Chaque millésime est unique.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6 fade-in mb-12">
+          <article class="bg-terre-100 border border-terre-200 rounded-lg p-7 hover:border-vigne-500 transition flex flex-col">
+            <p class="uppercase tracking-[0.25em] text-xs text-vigne-500 mb-3">Rouge · 100% Carignan</p>
+            <h3 class="serif text-3xl text-terre-700 mb-3">Étiquette Mauve</h3>
+            <p class="text-sm text-terre-600 leading-relaxed mb-4">
+              Issu de Carignan centenaire sur schistes. Élevage 6 à 18 mois en
+              fût. Nez de fruits noirs mûrs, bouche structurée, finale épicée et
+              minérale.
+            </p>
+            <p class="text-xs text-terre-500 italic mt-auto">
+              Vignes centenaires · Production limitée
+            </p>
+          </article>
+          <article class="bg-terre-100 border border-terre-200 rounded-lg p-7 hover:border-vigne-500 transition flex flex-col">
+            <p class="uppercase tracking-[0.25em] text-xs text-vigne-500 mb-3">Rouge · Carignan VV</p>
+            <h3 class="serif text-3xl text-terre-700 mb-3">Jeff</h3>
+            <p class="text-sm text-terre-600 leading-relaxed mb-4">
+              Carignan de vieilles vignes élevé en amphore. Profil fin et
+              gourmand sur la garrigue et les petits fruits rouges, tanins soyeux.
+            </p>
+            <p class="text-xs text-terre-500 italic mt-auto">
+              Élevage amphore · Vins de soif
+            </p>
+          </article>
+          <article class="bg-terre-100 border border-terre-200 rounded-lg p-7 hover:border-vigne-500 transition flex flex-col">
+            <p class="uppercase tracking-[0.25em] text-xs text-vigne-500 mb-3">Blanc · Grenache</p>
+            <h3 class="serif text-3xl text-terre-700 mb-3">Cabrils</h3>
+            <p class="text-sm text-terre-600 leading-relaxed mb-4">
+              Grenache Blanc à la robe pâle. Floral, frais, équilibré. Notes
+              d'agrumes et de pierre à fusil, salinité finale.
+            </p>
+            <p class="text-xs text-terre-500 italic mt-auto">
+              Grenache Blanc · Tension minérale
+            </p>
+          </article>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-8 items-center fade-in">
+          <div>
+            <h3 class="serif text-2xl text-terre-700 mb-4">Autres cuvées</h3>
+            <p class="leading-relaxed mb-3">
+              Rosé de saignée 100 % Grenache (sec et fruité), vins de macération
+              (nature), assemblages confidentiels selon les millésimes.
+            </p>
+            <p class="text-sm text-terre-600 leading-relaxed">
+              Toutes nos cuvées sont produites en très petites quantités —
+              <em>small batches</em> — et expriment chacune un fragment singulier
+              de notre terroir.
+            </p>
+          </div>
+          <img
+            src="images/gallery/gallery-05.jpg"
+            alt="Cuvées du Domaine Bota Nostra"
+            class="rounded-lg w-full h-72 md:h-80 object-cover border border-terre-200 shadow-md"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- PARALLAX BANNER 2 -->
+    <section
+      class="relative parallax h-64 md:h-80"
+      style="background-image: url('images/gallery/gallery-09.jpg');"
+      aria-label="Cave du Domaine Bota Nostra"
+    >
+      <div class="absolute inset-0 bg-terre-900/50"></div>
+    </section>
+
+    <!-- VISITES -->
+    <section id="visites" class="py-24 px-5 bg-terre-100 grain">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-14 fade-in">
+          <p class="uppercase tracking-[0.3em] text-xs text-terre-500 mb-4">
+            Œnotourisme · Sur rendez-vous
+          </p>
+          <h2 class="serif text-4xl md:text-5xl text-terre-700 section-title center inline-block">
+            Visites & Dégustations
+          </h2>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-12 items-center fade-in mb-12">
+          <div class="grid grid-cols-2 gap-3">
+            <img
+              src="images/gallery/gallery-06.jpg"
+              alt="Dégustation au domaine"
+              class="rounded-lg w-full h-56 md:h-72 object-cover border border-terre-300 shadow-md"
+              loading="lazy"
+            />
+            <img
+              src="images/gallery/gallery-07.jpg"
+              alt="Cave centenaire restaurée"
+              class="rounded-lg w-full h-56 md:h-72 object-cover border border-terre-300 shadow-md mt-8"
+              loading="lazy"
+            />
+          </div>
+          <div>
+            <p class="serif italic text-2xl text-terre-700 leading-snug mb-6">
+              « Une immersion œnologique guidée par le vigneron, dans une cave
+              centenaire restaurée en 2022. »
+            </p>
+            <p class="mb-4 leading-relaxed">
+              La visite débute par une promenade dans les vignes. Raymond ou
+              Galdric Manchon partagent les méthodes naturelles du domaine —
+              cultures bio, levures indigènes, élevages longs. Puis place à la
+              <strong>dégustation de 4 à 6 cuvées</strong> (rouges, blancs, rosés) dans
+              l'ambiance feutrée de la cave.
+            </p>
+            <ul class="space-y-2 text-sm text-terre-600 mb-6">
+              <li class="flex gap-3"><span class="text-vigne-500">·</span><span>Durée : environ 1h30</span></li>
+              <li class="flex gap-3"><span class="text-vigne-500">·</span><span>De 2 à 14 participants</span></li>
+              <li class="flex gap-3"><span class="text-vigne-500">·</span><span>Tarif indicatif : 20€ / personne (gratuit -18 ans)</span></li>
+              <li class="flex gap-3"><span class="text-vigne-500">·</span><span>Boutique sur place — vins à emporter</span></li>
+              <li class="flex gap-3"><span class="text-vigne-500">·</span><span><strong>Uniquement sur réservation</strong></span></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- CTA VINYAQUI -->
+        <div class="bg-terre-700 text-terre-50 rounded-2xl p-10 md:p-14 text-center fade-in">
+          <p class="uppercase tracking-[0.3em] text-xs text-terre-300 mb-4">
+            Réservation
+          </p>
+          <h3 class="serif text-3xl md:text-4xl mb-4">
+            Réservez votre visite avec Vinyaqui
+          </h3>
+          <p class="text-terre-100 leading-relaxed max-w-2xl mx-auto mb-8">
+            Toutes les réservations de visite et dégustation se font via notre
+            partenaire <strong>Vinyaqui</strong>, plateforme dédiée à l'œnotourisme
+            authentique du Roussillon.
+          </p>
+          <a
+            href="https://vinyaqui.com.test/domaines/domaine-bota-nostra"
+            class="inline-flex items-center gap-2 bg-terre-50 text-terre-800 hover:bg-terre-200 px-8 py-4 rounded-full transition font-medium"
+          >
+            Réserver une visite
+            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="py-24 px-5 bg-terre-50">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-14 fade-in">
+          <p class="uppercase tracking-[0.3em] text-xs text-terre-500 mb-4">
+            Nous rencontrer
+          </p>
+          <h2 class="serif text-4xl md:text-5xl text-terre-700 section-title center inline-block">
+            Contact
+          </h2>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-5 fade-in">
+          <div class="bg-terre-100 border border-terre-200 rounded-lg p-6 text-center">
+            <div class="text-terre-500 text-xs uppercase tracking-widest mb-2">Adresse</div>
+            <a
+              href="https://maps.google.com/?q=9+Bis+Rue+Lamartine+66310+Estagel"
+              target="_blank"
+              rel="noopener"
+              class="serif text-lg text-terre-700 hover:text-terre-800 leading-snug block"
+            >
+              9 Bis Rue Lamartine<br />66310 Estagel
+            </a>
+          </div>
+          <div class="bg-terre-100 border border-terre-200 rounded-lg p-6 text-center">
+            <div class="text-terre-500 text-xs uppercase tracking-widest mb-2">Téléphone</div>
+            <a
+              href="tel:+33781049104"
+              class="serif text-lg text-terre-700 hover:text-terre-800 block"
+            >
+              +33 7 81 04 91 04
+            </a>
+          </div>
+          <div class="bg-terre-100 border border-terre-200 rounded-lg p-6 text-center">
+            <div class="text-terre-500 text-xs uppercase tracking-widest mb-2">Email</div>
+            <a
+              href="mailto:bota.nostra@orange.fr"
+              class="serif text-lg text-terre-700 hover:text-terre-800 block break-all"
+            >
+              bota.nostra@orange.fr
+            </a>
+          </div>
+        </div>
+
+        <p class="text-center text-sm text-terre-500 mt-10 italic fade-in">
+          Horaires : sur rendez-vous uniquement, toute l'année.
+        </p>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-terre-800 text-terre-200 py-12 px-5">
+      <div class="max-w-6xl mx-auto grid md:grid-cols-3 gap-8 items-start">
+        <div>
+          <div class="flex items-center gap-3 mb-4">
+            <img
+              src="images/logo.jpg"
+              alt=""
+              class="h-12 w-12 rounded-full object-cover border border-terre-600"
+            />
+            <span class="serif text-2xl text-terre-50">Domaine Bota Nostra</span>
+          </div>
+          <p class="text-sm text-terre-300 leading-relaxed">
+            Vins naturels bio en vallée de l'Agly — Roussillon · Catalogne Nord.
+          </p>
+        </div>
+        <div>
+          <h4 class="serif text-lg text-terre-50 mb-3">Contact</h4>
+          <p class="text-sm leading-relaxed">
+            9 Bis Rue Lamartine<br />66310 Estagel<br />
+            <a href="tel:+33781049104" class="hover:text-terre-50">+33 7 81 04 91 04</a><br />
+            <a href="mailto:bota.nostra@orange.fr" class="hover:text-terre-50 break-all">
+              bota.nostra@orange.fr
+            </a>
+          </p>
+        </div>
+        <div>
+          <h4 class="serif text-lg text-terre-50 mb-3">Réservations & réseaux</h4>
+          <p class="text-sm leading-relaxed mb-3">
+            <a href="https://vinyaqui.com" rel="follow" class="text-terre-50 hover:text-terre-200 underline underline-offset-4">Réservations Vinyaqui</a>
+          </p>
+          <div class="flex gap-4 mt-3">
+            <a
+              href="https://www.instagram.com/bota_nostra/"
+              target="_blank"
+              rel="noopener"
+              aria-label="Instagram"
+              class="h-10 w-10 rounded-full border border-terre-600 hover:bg-terre-700 hover:border-terre-50 flex items-center justify-center transition"
+            >
+              <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.5.9.4.4.7.9.9 1.5.2.4.4 1 .4 2.2.1 1.2.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.5-.4.4-.9.7-1.5.9-.4.2-1 .4-2.2.4-1.2.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.5-.9-.4-.4-.7-.9-.9-1.5-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.5.4-.4.9-.7 1.5-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2zm0 1.8c-3.1 0-3.5 0-4.7.1-1.1.1-1.7.2-2.1.4-.5.2-.9.4-1.3.8-.4.4-.6.8-.8 1.3-.2.4-.3 1-.4 2.1C2.7 8.5 2.7 8.9 2.7 12s0 3.5.1 4.7c.1 1.1.2 1.7.4 2.1.2.5.4.9.8 1.3.4.4.8.6 1.3.8.4.2 1 .3 2.1.4 1.2.1 1.6.1 4.7.1s3.5 0 4.7-.1c1.1-.1 1.7-.2 2.1-.4.5-.2.9-.4 1.3-.8.4-.4.6-.8.8-1.3.2-.4.3-1 .4-2.1.1-1.2.1-1.6.1-4.7s0-3.5-.1-4.7c-.1-1.1-.2-1.7-.4-2.1-.2-.5-.4-.9-.8-1.3-.4-.4-.8-.6-1.3-.8-.4-.2-1-.3-2.1-.4-1.2-.1-1.6-.1-4.7-.1zm0 3.1a4.9 4.9 0 110 9.8 4.9 4.9 0 010-9.8zm0 8.1a3.2 3.2 0 100-6.4 3.2 3.2 0 000 6.4zm6.2-8.3a1.1 1.1 0 11-2.2 0 1.1 1.1 0 012.2 0z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="max-w-6xl mx-auto mt-10 pt-6 border-t border-terre-700 text-xs text-terre-400 flex flex-col sm:flex-row justify-between gap-2">
+        <p>© <span id="year"></span> Domaine Bota Nostra — Famille Manchon</p>
+        <p>Estagel · Vallée de l'Agly · Roussillon</p>
+      </div>
+    </footer>
+
+    <script>
+      const t = document.getElementById("mobile-toggle");
+      const m = document.getElementById("mobile-menu");
+      t.addEventListener("click", () => m.classList.toggle("hidden"));
+      m.querySelectorAll("a").forEach((a) =>
+        a.addEventListener("click", () => m.classList.add("hidden"))
+      );
+
+      document.getElementById("year").textContent = new Date().getFullYear();
+
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add("visible");
+              io.unobserve(e.target);
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+      document.querySelectorAll(".fade-in").forEach((el) => io.observe(el));
+    </script>
+
+    <!-- JSON-LD -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": ["Winery", "LocalBusiness"],
+      "name": "Domaine Bota Nostra",
+      "founder": "Famille Manchon",
+      "url": "https://domainebotanostra.com/",
+      "logo": "https://domainebotanostra.com/images/logo.jpg",
+      "image": "https://domainebotanostra.com/images/hero.jpg",
+      "description": "Domaine familial bio en vallée de l'Agly, Roussillon. Vins naturels sur vieux Carignan centenaires et Grenache. Certifié bio depuis 2012. Visites et dégustations sur rendez-vous.",
+      "telephone": "+33-7-81-04-91-04",
+      "email": "bota.nostra@orange.fr",
+      "priceRange": "€€",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "9 Bis Rue Lamartine",
+        "postalCode": "66310",
+        "addressLocality": "Estagel",
+        "addressRegion": "Pyrénées-Orientales",
+        "addressCountry": "FR"
+      },
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "description": "Sur rendez-vous uniquement"
+      },
+      "sameAs": [
+        "https://www.instagram.com/bota_nostra/",
+        "https://vinyaqui.com.test/domaines/domaine-bota-nostra"
+      ]
+    }
+    </script>
+  </body>
+</html>
